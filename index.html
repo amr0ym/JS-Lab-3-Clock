@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Analog Clock - JS & CSS</title>
+<style>
+    html {
+    background: #2196f3;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    font-size: 12px;
+    }
+    body {
+    margin: 0;
+    font-size: 2.2rem;
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    }
+    .analog-clock {
+    width: 32rem;
+    height: 32rem;
+    border: 18px solid #fff;
+    border-radius: 50%;
+    margin: 40px auto;
+    position: relative;
+    padding: 1.5rem;
+    box-shadow:
+        0 0 0 6px rgba(0,0,0,0.08),
+        inset 0 0 0 2px #e0e0e0,
+        inset 0 0 12px #222,
+        0 0 12px rgba(0,0,0,0.18);
+    background: rgba(255,255,255,0.05);
+    }
+    .dial {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform: translateY(2px);
+    }
+    .pointer {
+    width: 50%;
+    background: #111;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+      transform-origin: 0% 50%; /* Center of the left edge */
+    transform: rotate(90deg) translateY(-50%);
+    transition: transform 0.07s cubic-bezier(0.4,2.3,0.3,1);
+    border-radius: 4px;
+    }
+    .pointer-hour { height: 10px; width: 34%; background: #333; }
+    .pointer-minute  { height: 7px;  width: 44%; background: #555; }
+    .pointer-second { height: 3px; width: 50%; background: #e74c3c; }
+</style>
+</head>
+<body>
+
+<div class="analog-clock">
+    <div class="dial">
+    <div class="pointer pointer-hour"></div>
+    <div class="pointer pointer-minute"></div>
+    <div class="pointer pointer-second"></div>
+    </div>
+</div>
+
+<script>
+    
+    const hourPointer = document.querySelector('.pointer-hour');
+    const minutePointer = document.querySelector('.pointer-minute');
+    const secondPointer = document.querySelector('.pointer-second');
+    
+    function updateAnalogClock() {
+    const current = new Date();
+    const ms = current.getMilliseconds();
+    const sec = current.getSeconds() + ms / 1000;
+      const secAngle = (sec / 60) * 360 + 90;
+
+    const min = current.getMinutes() + sec / 60;
+      const minAngle = (min / 60) * 360 + 90;
+
+    const hr = (current.getHours() % 12) + min / 60;
+      const hrAngle = (hr / 12) * 360 + 90;
+
+    secondPointer.style.transform = `rotate(${secAngle}deg)`;
+    minutePointer.style.transform = `rotate(${minAngle}deg)`;
+    hourPointer.style.transform = `rotate(${hrAngle}deg)`;
+
+    requestAnimationFrame(updateAnalogClock);
+    }
+
+    
+    requestAnimationFrame(updateAnalogClock);
+</script>
+</body>
+</html>
